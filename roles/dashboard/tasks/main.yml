@@ -1,0 +1,15 @@
+- name: Deploy OpenSearch Dashboards
+  hosts: localhost
+  become: true
+  tasks:
+    - name: Create dashboards directory
+      file:
+        path: /opt/opensearch/dashboards
+        state: directory
+        mode: '0755'
+
+    - name: Copy dashboards configuration
+      copy:
+        src: dashboard.yml
+        dest: /opt/opensearch/dashboards/dashboard.yml
+        mode: '0644'

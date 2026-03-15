@@ -1,0 +1,22 @@
+- name: Create opensearch directory
+  become: true
+  file:
+    path: /opt/opensearch
+    state: directory
+    mode: 0755
+
+- name: Copy docker-compose configuration
+  template:
+    src: docker-compose.j2
+    dest: /opt/opensearch/docker-compose.yml
+    mode: '0644'
+  vars:
+    opensearch_version: "{{ opensearch_version | default('2.11.1') }}"
+
+- name: Deploy OpenSearch using docker-compose
+  become: true
+  community.docker.docker_compose:
+    project_src: /opt/opensearch
+    files:
+      - docker-compose.yml
+    state: present

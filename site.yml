@@ -1,0 +1,29 @@
+- name: OpenSearch Log Analysis Setup
+  hosts: localhost
+  become: true
+  vars:
+    opensearch_version: "2.11.1"
+    opensearch_host: "localhost"
+    opensearch_port: 9200
+
+  pre_tasks:
+    - name: Ensure required packages are installed
+      apt:
+        name:
+          - docker.io
+          - python3-pip
+        state: present
+      when: ansible_os_family == "Debian"
+
+    - name: Ensure required packages are installed
+      yum:
+        name:
+          - docker
+          - python3-pip
+        state: present
+      when: ansible_os_family == "RedHat"
+
+  roles:
+    - opensearch
+    - filebeat
+    - dashboard

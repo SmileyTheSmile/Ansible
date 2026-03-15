@@ -1,0 +1,13 @@
+2023-05-15T10:30:00Z srv-app01 ERROR Database connection failed
+2023-05-15T10:31:00Z srv-app01 INFO Application started successfully
+2023-05-15T10:32:00Z srv-app01 WARNING High memory usage detected
+2023-05-15T10:33:00Z srv-app01 ERROR Critical service down
+2023-05-15T10:34:00Z srv-app02 INFO User login successful
+2023-05-15T10:35:00Z srv-app02 DEBUG Database query executed
+2023-05-15T10:36:00Z srv-db01 ERROR Disk space low
+2023-05-15T10:37:00Z srv-db01 INFO Backup completed
+2023-05-15T10:38:00Z srv-app01 WARNING CPU usage high
+2023-05-15T10:39:00Z srv-app02 ERROR Authentication failed
+2023-05-15T10:40:00Z srv-db01 INFO Maintenance started
+2023-05-15T10:41:00Z srv-app01 DEBUG Session expired
+2023-05-15T10:42:00Z srv-app02 INFO Cache cleared

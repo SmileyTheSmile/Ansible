@@ -1,0 +1,22 @@
+filebeat.inputs:
+- type: log
+  enabled: true
+  paths:
+    - /tmp/logs/example.log
+  exclude_lines: ['debug']
+  fields:
+    service: "application"
+  fields_under_root: true
+
+# Output to OpenSearch
+output.opensearch:
+  hosts: ["opensearch-node1:9200"]
+  index: "filebeat-%{+yyyy.MM.dd}"
+  username: "admin"
+  password: "admin"
+
+processors:
+- decode_json_fields:
+    fields: ["message"]
+    target: ""
+    overwrite_keys: true

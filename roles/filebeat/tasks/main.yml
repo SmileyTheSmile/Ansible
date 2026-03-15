@@ -1,0 +1,21 @@
+- name: Deploy Filebeat
+  hosts: localhost
+  become: true
+  tasks:
+    - name: Create filebeat directory
+      file:
+        path: /opt/filebeat
+        state: directory
+        mode: '0755'
+
+    - name: Copy filebeat configuration
+      template:
+        src: filebeat.yml.j2
+        dest: /opt/filebeat/filebeat.yml
+        mode: '0644'
+
+    - name: Ensure filebeat service is running
+      systemd:
+        name: filebeat
+        enabled: true
+        state: started
